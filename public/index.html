@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Response Automation MVP</title>
+    <link rel="stylesheet" href="/public/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Email Response Automation</h1>
+      <p class="subtitle">
+        Generate professional draft replies, detect query intent, and flag escalations.
+      </p>
+
+      <form id="emailForm">
+        <label for="senderName">Sender Name (optional)</label>
+        <input id="senderName" name="senderName" type="text" placeholder="John Doe" />
+
+        <label for="tone">Tone</label>
+        <select id="tone" name="tone">
+          <option value="professional">Professional</option>
+          <option value="friendly">Friendly</option>
+          <option value="empathetic">Empathetic</option>
+        </select>
+
+        <label for="emailText">Incoming Email</label>
+        <textarea
+          id="emailText"
+          name="emailText"
+          rows="10"
+          placeholder="Paste the customer email here..."
+          required
+        ></textarea>
+
+        <button type="submit">Generate Reply</button>
+      </form>
+
+      <section id="result" class="result hidden">
+        <h2>Generated Output</h2>
+        <p><strong>Detected Intent:</strong> <span id="intent">-</span></p>
+        <p><strong>Escalation Needed:</strong> <span id="escalation">-</span></p>
+        <label for="replyText"><strong>Suggested Reply</strong></label>
+        <textarea id="replyText" rows="10" readonly></textarea>
+      </section>
+    </main>
+
+    <script src="/public/app.js"></script>
+  </body>
+</html>
